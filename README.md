@@ -1,6 +1,6 @@
 # CAMPAIGNIQ — Enterprise Marketing Control Room
 
-**HackerRank Orchestrate · December 2026 (`Are the Campaigns Working?`)**  
+**HackerRank Orchestrate · December 2026**  
 **Creator:** Badal Kumar Sahu ([LinkedIn](https://www.linkedin.com/in/badalsahu200ns))
 
 ![CAMPAIGNIQ — Agency Portfolio Overview](code/docs/screenshots/overview.png)
