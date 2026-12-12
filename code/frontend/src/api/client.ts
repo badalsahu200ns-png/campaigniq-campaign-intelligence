@@ -17,7 +17,26 @@ import type {
 
 const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL ?? "").replace(/\/+$/, "");
 
-async function fetchJson<T>(url: string, signal?: AbortSignal): Promise<T> {
+/**
+ * Resolves creative image and video URLs against the deployed backend.
+ * Supports absolute URLs, root-relative paths, and relative paths.
+ */
+export function resolveMediaUrl(
+  mediaUrl: string | null | undefined
+): string | null {
+  if (!mediaUrl) return null;
+
+  if (/^https?:\/\//i.test(mediaUrl)) {
+    return mediaUrl;
+  }
+
+  return `${API_BASE_URL}${mediaUrl.startsWith("/") ? "" : "/"}${mediaUrl}`;
+}
+
+async function fetchJson<T>(
+  url: string,
+  signal?: AbortSignal
+): Promise<T> {
   const res = await fetch(`${API_BASE_URL}${url}`, { signal });
 
   if (!res.ok) {
@@ -38,7 +57,9 @@ async function fetchJson<T>(url: string, signal?: AbortSignal): Promise<T> {
   return (await res.json()) as T;
 }
 
-function buildQuery(params: Record<string, string | number | undefined | null>): string {
+function buildQuery(
+  params: Record<string, string | number | undefined | null>
+): string {
   const sp = new URLSearchParams();
 
   for (const [k, v] of Object.entries(params)) {
@@ -176,7 +197,11 @@ export const apiClient = {
       signal
     ),
 
-  simulateBudget: (caseId: string, budgetUsd: number, signal?: AbortSignal) =>
+  simulateBudget: (
+    caseId: string,
+    budgetUsd: number,
+    signal?: AbortSignal
+  ) =>
     fetchJson<{
       is_simulation: boolean;
       note: string;
