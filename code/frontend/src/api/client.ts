@@ -21,7 +21,7 @@ async function fetchJson<T>(url: string, signal?: AbortSignal): Promise<T> {
   if (!res.ok) {
     let detail = `HTTP ${res.status}`;
     try {
-      const err = await res.json();
+      const res = await fetch(`${API_BASE_URL}${url}`, { signal });
       if (err?.detail) detail = String(err.detail);
     } catch {
       // ignore parse failure
