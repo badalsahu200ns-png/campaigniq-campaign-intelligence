@@ -1,0 +1,28 @@
+# Submission artifacts, logs, and exported traces (keep out of version control per AGENTS.md / SUBMISSION.md)
+log.txt
+output.csv
+code.zip
+chat_transcript.zip
+agent-trace.zip
+submission-stage/
+
+# Python caches & environments
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+.venv/
+venv/
+code/api_pytest_out.txt
+code/pytest_out.txt
+
+# Frontend dependencies & build outputs
+code/frontend/node_modules/
+code/frontend/dist/
+code/frontend/tsconfig.tsbuildinfo
+
+# Environment & OS files
+.env
+.env.*
+.DS_Store
+Thumbs.db
