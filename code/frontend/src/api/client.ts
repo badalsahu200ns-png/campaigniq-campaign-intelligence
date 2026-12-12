@@ -14,8 +14,10 @@ import type {
   SystemInfoResponse,
 } from "../types/api";
 
+const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL ?? "").replace(/\/+$/, "");
+
 async function fetchJson<T>(url: string, signal?: AbortSignal): Promise<T> {
-  const res = await fetch(url, { signal });
+  const res = await fetch(`${API_BASE_URL}${url}`, { signal });
   if (!res.ok) {
     let detail = `HTTP ${res.status}`;
     try {
